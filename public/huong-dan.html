@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hướng dẫn sử dụng SmartTKB Studio — Dành cho người mới bắt đầu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f6f8fa;
+        --paper: #ffffff;
+        --text: #111827;
+        --muted: #475569;
+        --border: #dce3ec;
+        --accent: #0f6e6e;
+        --accent-soft: #e6f4f4;
+        --tip-bg: #fffbeb;
+        --tip-border: #f59e0b;
+        --tip-text: #92400e;
+        --ok-bg: #ecfdf5;
+        --ok-border: #10b981;
+        --font-size: 17px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        font-size: var(--font-size);
+        line-height: 1.75;
+      }
+
+      .top-actions {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: #ffffff;
+        border-bottom: 1px solid var(--border);
+        padding: 10px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      }
+
+      .top-actions-title {
+        font-weight: 700;
+        color: var(--accent);
+        font-size: 16px;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      button,
+      .btn-link {
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        padding: 8px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: #ffffff;
+        color: var(--text);
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      button:hover,
+      .btn-link:hover {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #ffffff;
+        border-color: var(--accent);
+      }
+
+      .btn-primary:hover {
+        background: #0a5555;
+        color: #ffffff;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 24px auto 60px;
+        background: var(--paper);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 36px 40px;
+        box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+      }
+
+      header.hero {
+        border-bottom: 2px solid var(--accent-soft);
+        padding-bottom: 20px;
+        margin-bottom: 26px;
+      }
+
+      .badge {
+        display: inline-block;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 14px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+        line-height: 1.3;
+        color: #0f172a;
+      }
+
+      .subtitle {
+        margin: 0;
+        color: var(--muted);
+        font-size: 16px;
+      }
+
+      h2 {
+        margin-top: 36px;
+        margin-bottom: 14px;
+        font-size: 22px;
+        color: var(--accent);
+        border-left: 5px solid var(--accent);
+        padding-left: 12px;
+      }
+
+      h3 {
+        margin-top: 22px;
+        margin-bottom: 8px;
+        font-size: 18px;
+        color: #0f172a;
+      }
+
+      ul,
+      ol {
+        padding-left: 24px;
+      }
+
+      li {
+        margin-bottom: 8px;
+      }
+
+      .toc {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 22px;
+        margin-bottom: 26px;
+      }
+
+      .toc-title {
+        font-weight: 700;
+        margin-bottom: 8px;
+        font-size: 17px;
+      }
+
+      .toc a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .toc a:hover {
+        text-decoration: underline;
+      }
+
+      .tip-box {
+        background: var(--tip-bg);
+        border: 1px solid #fde68a;
+        border-left: 5px solid var(--tip-border);
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin: 16px 0;
+        color: var(--tip-text);
+      }
+
+      .ok-box {
+        background: var(--ok-bg);
+        border: 1px solid #a7f3d0;
+        border-left: 5px solid var(--ok-border);
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin: 16px 0;
+        color: #065f46;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0;
+        font-size: 16px;
+      }
+
+      th,
+      td {
+        border: 1px solid var(--border);
+        padding: 12px 14px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      .pill {
+        display: inline-block;
+        background: #edf2f7;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 1px 8px;
+        font-weight: 700;
+        font-size: 0.92em;
+        color: #0f172a;
+      }
+
+      .pill-accent {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+
+      .color-swatch {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        vertical-align: middle;
+        margin-right: 6px;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+      }
+
+      .faq-item {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-bottom: 12px;
+        background: #fafcff;
+      }
+
+      .faq-q {
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 6px;
+      }
+
+      @media (max-width: 680px) {
+        .container {
+          margin: 0;
+          border-radius: 0;
+          padding: 20px 18px;
+        }
+      }
+
+      @media print {
+        .top-actions {
+          display: none;
+        }
+        body {
+          background: #ffffff;
+          font-size: 14px;
+        }
+        .container {
+          margin: 0;
+          border: none;
+          box-shadow: none;
+          padding: 0;
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-actions">
+      <div class="top-actions-title">📘 Sổ tay Hướng dẫn SmartTKB Studio</div>
+      <div class="btn-group">
+        <button type="button" onclick="changeFont(-2)">Chữ nhỏ lại (A-)</button>
+        <button type="button" onclick="changeFont(2)">Chữ to hơn (A+)</button>
+        <button type="button" class="btn-primary" onclick="window.print()">🖨️ In ra giấy / Lưu PDF</button>
+        <a class="btn-link" href="./">← Mở phần mềm TKB</a>
+      </div>
+    </div>
+
+    <main class="container">
+      <header class="hero">
+        <span class="badge">Tài liệu dành cho người mới bắt đầu — Cỡ chữ to, dễ đọc</span>
+        <h1>Hướng dẫn sử dụng SmartTKB Studio</h1>
+        <p class="subtitle">
+          Chỉ cần làm theo đúng 5 bước đơn giản từ trái sang phải để xếp xong Thời khóa biểu cho cả trường, không sợ bấm nhầm hay mất dữ liệu.
+        </p>
+      </header>
+
+      <nav class="toc">
+        <div class="toc-title">Mục lục nhanh (Bấm vào mục muốn xem):</div>
+        <ol style="margin: 0">
+          <li><a href="#s1">4 điều yên tâm trước khi bắt đầu</a></li>
+          <li><a href="#s2">Cách Đăng nhập & Đăng xuất tài khoản</a></li>
+          <li><a href="#s3">5 bước trên thanh đầu trang cần nhớ</a></li>
+          <li><a href="#s4">Bước 1: Nhập danh sách Lớp, Giáo viên, Phân công giảng dạy</a></li>
+          <li><a href="#s5">Bước 2: Đánh dấu tiết nghỉ và các yêu cầu riêng</a></li>
+          <li><a href="#s6">Bước 3: Xếp TKB tự động, Làm đẹp & Chỉnh sửa tay cực dễ</a></li>
+          <li><a href="#s7">Bước 4: Tìm Giáo viên Dạy thay & Xem thống kê</a></li>
+          <li><a href="#s8">Bước 5: In ra giấy, Xuất Word/Excel & Gửi Zalo cho thầy cô</a></li>
+          <li><a href="#s9">Giải đáp 6 câu hỏi thường gặp</a></li>
+        </ol>
+      </nav>
+
+      <section id="s1">
+        <h2>1. 4 điều yên tâm trước khi bắt đầu</h2>
+        <div class="ok-box">
+          <strong>Cô/Thầy hoàn toàn yên tâm khi sử dụng:</strong>
+          <ul style="margin-bottom: 0">
+            <li><strong>Tự động lưu liên tục:</strong> Cứ sau 1–2 giây sửa bài, phần mềm tự động lưu lên tài khoản đám mây. Lỡ cúp điện hay tắt máy cũng <strong>không mất dữ liệu</strong>.</li>
+            <li><strong>Lỡ bấm nhầm sửa lại được ngay:</strong> Luôn có nút mũi tên quay lại <span class="pill">↩ Hoàn tác</span> ở góc trên bên phải để quay về trạng thái trước đó.</li>
+            <li><strong>Không cần cài đặt:</strong> Mở trực tiếp trên trình duyệt web ở máy tính trường hay máy tính ở nhà đều dùng được như nhau.</li>
+            <li><strong>Có sẵn 3 bộ trường mẫu:</strong> Có thể bấm thử thoải mái trước khi nhập danh sách thật của trường mình.</li>
+          </ul>
+        </div>
+        <div class="tip-box">
+          <strong>Mẹo cho mắt dễ nhìn:</strong> Ngay trên thanh đầu tài liệu này có nút <strong>Chữ to hơn (A+)</strong>. Khi vào phần mềm chính, nếu muốn chữ to hơn nữa, hãy giữ phím <span class="pill">Ctrl</span> và bấm dấu <span class="pill">+</span> vài lần.
+        </div>
+      </section>
+
+      <section id="s2">
+        <h2>2. Cách Đăng nhập & Đăng xuất tài khoản</h2>
+        <ol>
+          <li>Mở địa chỉ trang web phần mềm (ví dụ: <strong>tranphanky.page.gd</strong>).</li>
+          <li>Nhập <strong>Email tài khoản</strong> và <strong>Mật khẩu</strong> do quản trị viên cấp.
+            <br /><em>Mẹo:</em> Bấm vào hình <strong>con mắt 👁</strong> cuối ô mật khẩu để hiện chữ rõ ra, tránh gõ nhầm phím hoa/thường hoặc gõ nhầm tiếng Việt có dấu.
+          </li>
+          <li>Bấm nút màu xanh <span class="pill pill-accent">Đăng nhập &amp; Đồng bộ dữ liệu</span>.</li>
+          <li><strong>Khi muốn đăng xuất</strong> (nhất là khi dùng máy tính chung ở văn phòng): bấm vào <strong>tên tài khoản có hình đám mây ☁</strong> ở góc trên bên phải → bấm nút đỏ <span class="pill">Đăng xuất</span>.</li>
+        </ol>
+      </section>
+
+      <section id="s3">
+        <h2>3. Chỉ cần nhớ 5 bước trên thanh đầu trang</h2>
+        <p>Toàn bộ quy trình xếp TKB đã được đánh số từ <strong>1 đến 5</strong> ngay phía trên cùng màn hình:</p>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 150px">Nút bấm</th>
+              <th>Công việc thực hiện</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="pill">1 Dữ liệu</span></td>
+              <td>Nhập tên trường, danh sách Lớp học, Giáo viên, Môn học và Bảng Phân công giảng dạy (PCGD).</td>
+            </tr>
+            <tr>
+              <td><span class="pill">2 Ràng buộc</span></td>
+              <td>Đánh dấu các tiết giáo viên bận họp/xin nghỉ, lớp nghỉ buổi chiều, môn học cần 2 tiết liền...</td>
+            </tr>
+            <tr>
+              <td><span class="pill">3 Soạn thảo</span></td>
+              <td>Bấm <strong>Xếp tự động</strong>, <strong>Tối ưu 5 bước</strong> làm đẹp TKB và điều chỉnh trực tiếp từng tiết.</td>
+            </tr>
+            <tr>
+              <td><span class="pill">4 Thống kê</span></td>
+              <td>Xem điểm đẹp/xấu từng giáo viên, <strong>Tìm giáo viên dạy thay</strong> khi có người nghỉ đột xuất, xem tiết dự giờ.</td>
+            </tr>
+            <tr>
+              <td><span class="pill">5 Xuất bản</span></td>
+              <td>In ra giấy (A4/A5/A3), tải file Word, tải file Excel, xuất trang web cho phụ huynh và chép tin nhắn gửi Zalo.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="s4">
+        <h2>4. Bước 1: Nhập dữ liệu trường học (<code>1 Dữ liệu</code>)</h2>
+        <h3>Cách dễ nhất: Nhập bằng file Excel quen thuộc</h3>
+        <ol>
+          <li>Bấm vào mục <span class="pill">1 Dữ liệu</span>.</li>
+          <li>Bấm nút <span class="pill">Tải mẫu Excel</span> để tải về file mẫu có sẵn các cột rõ ràng (<em>LopHoc, GiaoVien, MonHoc, PCGD</em>).</li>
+          <li>Mở file đó bằng Excel trên máy tính, điền danh sách trường mình vào rồi lưu lại.</li>
+          <li>Quay lại phần mềm, bấm <span class="pill">Nhập Excel</span> rồi chọn file vừa lưu. Toàn bộ dữ liệu sẽ tự nạp vào ngay!</li>
+        </ol>
+
+        <h3>Hoặc nhập/sửa trực tiếp trên màn hình</h3>
+        <ul>
+          <li>Bấm thẻ <span class="pill">Thông tin trường</span> để điền Tên trường, Sở/Phòng GD, Năm học, Học kỳ, Ngày áp dụng và tên Hiệu trưởng (phần mềm sẽ tự in tên này lên mẫu in).</li>
+          <li>Bấm lần lượt các thẻ <span class="pill">Lớp học</span>, <span class="pill">Giáo viên</span>, <span class="pill">Môn học</span>, <span class="pill">Bảng PCGD &amp; Ghép</span> để thêm, sửa hoặc xóa bất kỳ dòng nào.</li>
+        </ul>
+      </section>
+
+      <section id="s5">
+        <h2>5. Bước 2: Đánh dấu tiết nghỉ &amp; yêu cầu (<code>2 Ràng buộc</code>)</h2>
+        <ol>
+          <li><strong>Cố định tiết nghỉ (hay dùng nhất):</strong>
+            <ul>
+              <li>Chọn loại đối tượng (<em>Giáo viên</em>, <em>Lớp học</em> hoặc <em>Môn học</em>) rồi chọn tên cụ thể.</li>
+              <li><strong>Nhấp chuột vào từng ô</strong> để đổi giữa <em>Cho phép</em> (màu trắng) và <em>Nghỉ cố định</em> (màu đỏ).</li>
+              <li><strong>Mẹo bấm nhanh cả buổi:</strong> Muốn cho thầy/cô nghỉ cả sáng Thứ 4, chỉ cần bấm thẳng vào chữ <span class="pill">Sáng</span> ngay ở tiêu đề cột <strong>Thứ 4</strong>. Muốn môn Thể dục không học Tiết 5 sáng cả tuần, bấm chữ <span class="pill">S5</span> ở đầu dòng!</li>
+            </ul>
+          </li>
+          <li><strong>Yêu cầu Giáo viên:</strong> Gõ số ngày dạy tối đa/tuần (ví dụ <code>5</code> để nghỉ 1 ngày), số tiết tối đa/buổi (ví dụ <code>4</code>), hoặc tích ô <em>Tránh T5 Sáng &amp; T1 Chiều</em> cho giáo viên dạy 2 buổi.</li>
+          <li><strong>Yêu cầu Môn học:</strong> Chọn <em>1 buổi tiết đôi (2t)</em> cho môn Văn/Toán và tích ô <em>2-3 Sáng</em> để không bị cắt ngang giờ ra chơi.</li>
+        </ol>
+        <div class="tip-box">
+          <strong>Lưu ý nhỏ:</strong> Chỉ nên đặt các yêu cầu thật sự cần thiết. Nếu đặt quá nhiều yêu cầu chồng chéo, máy sẽ khó xếp đủ 100% và khó tối ưu đẹp.
+        </div>
+      </section>
+
+      <section id="s6">
+        <h2>6. Bước 3: Xếp tự động, Làm đẹp &amp; Chỉnh sửa tay (<code>3 Soạn thảo</code>)</h2>
+        <h3>A. Quy trình 3 cú bấm chuột để xếp xong toàn trường</h3>
+        <ol>
+          <li><em>(Nếu trường cố định Sinh hoạt lớp Thứ 7 Tiết 5):</em> Bấm nút <span class="pill">Công cụ nhanh</span> → chọn môn <strong>SHL</strong>, <strong>Thứ 7</strong>, <strong>Sáng Tiết 5</strong> → bấm <span class="pill pill-accent">Xếp &amp; Cố định</span>.</li>
+          <li>Bấm nút màu xanh <span class="pill pill-accent">⚡ Xếp tự động</span> → Chờ 1–2 giây là máy xếp xong 100% cho toàn trường.</li>
+          <li>Bấm nút <span class="pill">✨ Tối ưu 5 bước</span> → bấm <span class="pill pill-accent">Chạy Tối ưu ngay</span> → Máy tự động giảm tiết trống cho thầy cô và nâng điểm chất lượng lên mức đẹp nhất!</li>
+        </ol>
+
+        <h3>B. Ý nghĩa các màu sắc trên bảng TKB</h3>
+        <ul>
+          <li><span class="color-swatch" style="background: #dbeafe; border-color: #1d4ed8"></span><strong>Màu xanh dương có ổ khóa 🔒:</strong> Ô đã khóa cố định (máy không tự dịch chuyển ô này).</li>
+          <li><span class="color-swatch" style="background: #fce7f3; border-color: #9d174d"></span><strong>Màu hồng tím (Chào cờ...):</strong> Tiết ngoại lệ chung toàn trường.</li>
+          <li><span class="color-swatch" style="background: #f1f5f9"></span><strong>Màu xám ghi "Nghỉ":</strong> Tiết nghỉ cố định.</li>
+          <li><span class="color-swatch" style="background: #fef3c7; border-color: #d97706"></span><strong>Ô có sọc vàng ghi "Trống":</strong> Giáo viên bị trống tiết ở giữa buổi.</li>
+        </ul>
+
+        <h3>C. Cách đổi chỗ 1 tiết học KHÔNG CẦN KÉO CHUỘT (cực dễ!)</h3>
+        <p>Nếu cô/thầy dùng chuột kéo thả thấy khó bấm giữ, hãy dùng cách <strong>chỉ cần nhấp chuột</strong> sau đây:</p>
+        <ol>
+          <li><strong>Nhấp chuột 1 lần</strong> vào ô tiết học muốn chuyển (ô sẽ nổi viền xanh).</li>
+          <li>Bấm nút <span class="pill">Gợi ý chuyển (Ctrl+T)</span> ở phía trên bảng TKB.</li>
+          <li>Những ô có thể đổi chỗ hợp lệ sẽ tự động <strong>bật sáng màu xanh lá hoặc vàng</strong>.</li>
+          <li><strong>Nhấp chuột vào ô sáng màu</strong> mà bạn thích → Nếu máy hiện hộp thoại xác nhận đổi chỗ với tiết khác, bấm <span class="pill pill-accent">Chấp nhận dịch chuyển</span> là xong!</li>
+        </ol>
+
+        <p><strong>Xem toàn trường:</strong> Bấm nút <span class="pill">Toàn trường</span> (góc trên bên phải thanh công cụ) để xem toàn bộ các lớp/giáo viên trên cùng 1 bảng lớn. Gõ tên thầy cô vào ô <em>Tô sáng</em> để nhìn rõ ngay mọi tiết dạy của người đó.</p>
+      </section>
+
+      <section id="s7">
+        <h2>7. Bước 4: Tìm Giáo viên Dạy thay &amp; Thống kê (<code>4 Thống kê</code>)</h2>
+        <ul>
+          <li><strong>Tìm Giáo viên Dạy thay thông minh:</strong> Khi có giáo viên báo nghỉ đột xuất, chỉ cần vào thẻ <span class="pill">Tìm GV Dạy thay thông minh</span> → chọn <strong>Tên giáo viên vắng</strong> và chọn <strong>Thứ</strong>. Máy sẽ liệt kê từng tiết của người nghỉ và gợi ý sẵn những thầy cô đang rảnh (ưu tiên người <em>Đúng môn</em> → <em>Cùng tổ</em> → <em>Đang có mặt ở trường</em>).</li>
+          <li><strong>Tìm Tiết Dự giờ:</strong> Chọn Tổ chuyên môn để thấy những tiết dạy có nhiều đồng nghiệp cùng tổ đang trống tiết nhất.</li>
+          <li><strong>Thống kê PCGD &amp; Tiết dạy:</strong> Xem tổng số tiết giảng dạy + tiết kiêm nhiệm của từng giáo viên.</li>
+        </ul>
+      </section>
+
+      <section id="s8">
+        <h2>8. Bước 5: In ấn, Xuất Word/Excel &amp; Gửi Zalo (<code>5 Xuất bản</code>)</h2>
+        <ul>
+          <li><strong>In ra giấy hoặc tải file Word:</strong> Chọn in theo từng Lớp, từng Giáo viên hoặc Toàn trường; chọn khổ giấy <strong>A4, A5 hoặc A3</strong> rồi bấm <span class="pill pill-accent">Xem trước &amp; In / Lưu PDF</span> hoặc <span class="pill">Tải file Word (.doc)</span>.</li>
+          <li><strong>Xuất Excel toàn trường:</strong> Bấm <span class="pill pill-accent">Tải trọn bộ Excel (.xlsx)</span>. Nếu muốn khớp mã để đưa lên SMAS/vnEdu, chỉ cần tích ô <em>Ánh xạ Tên 2 / Mã 2</em> ở góc trên bên phải trước khi bấm tải.</li>
+          <li><strong>Gửi trang web cho phụ huynh xem trên điện thoại:</strong> Bấm <span class="pill pill-accent">Tải Website TKB (.html)</span> để lấy 1 file duy nhất gửi lên nhóm Zalo hoặc web trường.</li>
+          <li><strong>Gửi tin nhắn Zalo cho từng thầy cô:</strong> Chọn tên Giáo viên hoặc Lớp ở khung <em>Gửi Thông báo TKB qua Zalo / Email</em> → bấm <span class="pill pill-accent">Sao chép gửi Zalo</span> → mở Zalo dán vào gửi là xong ngay!</li>
+        </ul>
+      </section>
+
+      <section id="s9">
+        <h2>9. Giải đáp 6 câu hỏi thường gặp</h2>
+
+        <div class="faq-item">
+          <div class="faq-q">1. Lỡ tay bấm nhầm hay xóa nhầm 1 tiết, có quay lại được không?</div>
+          <div><strong>Có!</strong> Bấm ngay nút mũi tên quay trái <span class="pill">↩</span> ở góc trên bên phải (hoặc bấm phím <code>Ctrl + Z</code>). Máy nhớ tới 40 bước gần nhất.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">2. Đang làm dở mà mất điện hoặc tắt máy thì dữ liệu có mất không?</div>
+          <div><strong>Không mất!</strong> Phần mềm tự động lưu lên tài khoản đám mây sau mỗi 1–2 giây bạn ngừng thao tác. Lần sau mở lại, đăng nhập đúng tài khoản là thấy nguyên bài đang làm.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">3. Muốn giữ nguyên bản Học kỳ I và tạo bản mới cho Học kỳ II thì làm thế nào?</div>
+          <div>Bấm vào <strong>tên tài khoản có hình đám mây ☁</strong> ở góc trên bên phải → gõ tên mới (ví dụ <em>Học kỳ II</em>) → bấm nút <span class="pill">Nhân bản đang mở</span>. Hai bản sẽ được lưu tách biệt hoàn toàn.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">4. Tại sao bấm Xếp tự động máy chỉ xếp được 97–98% chứ chưa đạt 100%?</div>
+          <div>Do có một số yêu cầu bị đụng nhau (ví dụ giáo viên dạy nhiều tiết nhưng xin nghỉ quá nhiều buổi). Hãy nhìn sang bảng bên phải mục <span class="pill">Lỗi</span> để xem máy giải thích rõ nguyên nhân và bấm nút <span class="pill">Khắc phục</span>, sau đó bấm <span class="pill">🔧 Tinh chỉnh</span> → <em>Xếp bổ sung các tiết chưa xếp xong</em>.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">5. Danh sách lớp và giáo viên dài quá, làm sao tìm nhanh 1 người?</div>
+          <div>Bấm nút <span class="pill">Lối tắt</span> trên thanh đầu trang (hoặc bấm <code>Ctrl + K</code>), gõ tên lớp (ví dụ <code>10A1</code>) hoặc tên thầy cô (ví dụ <code>Hùng</code>) rồi bấm <code>Enter</code>.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">6. Muốn in bản hướng dẫn này ra giấy để đặt cạnh bàn làm việc?</div>
+          <div>Chỉ cần bấm nút xanh <strong>🖨️ In ra giấy / Lưu PDF</strong> ngay ở góc trên bên phải của trang này!</div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      let currentSize = 17;
+      function changeFont(delta) {
+        currentSize = Math.max(14, Math.min(24, currentSize + delta));
+        document.documentElement.style.setProperty('--font-size', currentSize + 'px');
+      }
+    </script>
+  </body>
+</html>

@@ -181,6 +181,17 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ theme, onToggleTheme }
             <Cloud size={14} style={{ color: 'var(--accent)', flexShrink: 0 }} />
             <span>Mỗi tài khoản có không gian lưu trữ thời khóa biểu độc lập, tự động đồng bộ đa thiết bị.</span>
           </div>
+          <div style={{ marginTop: 6, textAlign: 'center' }}>
+            <a
+              href="./huong-dan.html"
+              target="_blank"
+              rel="noreferrer"
+              className="login-link-btn"
+              style={{ textDecoration: 'none', fontSize: 12.5 }}
+            >
+              📘 Xem Hướng dẫn sử dụng cho người mới bắt đầu →
+            </a>
+          </div>
         </div>
       </div>
     </div>
